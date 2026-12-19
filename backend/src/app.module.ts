@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { ScheduleModule } from '@nestjs/schedule';
+import { KeepaliveService } from './keepalive.service';
 import { ConfigModule } from '@nestjs/config';
 import { join } from 'path';
 import { AppController } from './app.controller';
@@ -40,7 +42,9 @@ import { IntegrationModule } from './integration/integration.module';
     SlidesModule,
     AdminModule,
     IntegrationModule,
+    ScheduleModule.forRoot(),
   ],
   controllers: [AppController],
+  providers: [KeepaliveService],
 })
 export class AppModule {}
